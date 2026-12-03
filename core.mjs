@@ -6,7 +6,7 @@ export function extractRectangle(words,bbox){const [x0,y0,x1,y1]=bbox,items=[];w
 export function unionRegionText(regions,wordsByPage){const seen=new Set();return regions.map(r=>{const words=wordsByPage[String(r.page)]??[];return r.wordIndices.map(i=>{const key=`${r.page}:${i}`;if(seen.has(key))return '';seen.add(key);return words[i]?.[0]??'';}).filter(Boolean).join(' ');}).filter(Boolean).join('\n');}
 export function criteriaOf(evidence){return [...new Set(evidence.flatMap(e=>e.criteria??[]))].sort();}
 export function calculatedLabel(evidence,noDisclosureConfirmed=false){if(!evidence.length)return noDisclosureConfirmed?'NOT_DISCLOSED':null;const n=criteriaOf(evidence).length;return n===0?'VAGUE_DISCLOSURE':n<3?'PARTIAL_DISCLOSURE':'SUBSTANTIVE_DISCLOSURE';}
-export function makeTask(initial){return {queue:[...initial],decisions:{},evidence:[],queries:[],draft:{unitId:null,regions:[],criteria:[],indicators:[],note:''},attributes:{},confidence:'',override:'',overrideReason:'',judgmentNote:'',noDisclosureConfirmed:false};}
+export function makeTask(initial,versions={}){return {...(versions.lexicon_version?{lexicon_version:versions.lexicon_version}:{}),...(versions.normalization_version?{normalization_version:versions.normalization_version}:{}),queue:[...initial],decisions:{},evidence:[],queries:[],draft:{unitId:null,regions:[],criteria:[],indicators:[],note:''},attributes:{},confidence:'',override:'',overrideReason:'',judgmentNote:'',noDisclosureConfirmed:false};}
 export function candidatePending(t,id){return !t.decisions[id]||t.decisions[id].pending===true;}
 export function evidenceContentKey(e){
  const {id,created_at,updated_at,revision,...content}=e;

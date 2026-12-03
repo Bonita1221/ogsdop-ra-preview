@@ -1,4 +1,5 @@
 // Deterministic, provisional text-layer indexing. Coordinates use unrotated PDF points.
+import {seedRetrievalConcepts} from './retrieval.mjs';
 export const IMPORT_BUILD='browser-text-v1';
 export const LIMITS={bytes:100*1024*1024,pages:600};
 const round=n=>Math.round(n*100)/100;
@@ -50,7 +51,7 @@ export function buildPageUnits(words,page,reportId){
  for(const p of passages)units.push({type:'text_passage',bbox:bounds(p.words),text:p.text,contexts:[]});
  units.sort((a,b)=>a.bbox[1]-b.bbox[1]||a.bbox[0]-b.bbox[0]);return units.map((u,i)=>({...u,id:`${reportId}-p${String(page).padStart(4,'0')}-u${String(i+1).padStart(4,'0')}`,page}));
 }
-export function seedConcepts(template,units){return Object.fromEntries(Object.entries(template).map(([id,c])=>{const patterns=c.keywords.map(p=>new RegExp(p,'i'));return [id,{...structuredClone(c),initial:units.filter(u=>patterns.some(re=>re.test(u.text))).map(u=>u.id)}];}));}
+export function seedConcepts(template,units,retrieval){return seedRetrievalConcepts(template,units,retrieval);}
 export function qualitySummary(pages,words){const noText=[],sparse=[];let count=0;for(const p of Object.keys(pages)){const ws=words[p];count+=ws.length;if(!ws.some(w=>/[\p{L}\p{N}]/u.test(w[0])))noText.push(+p);else if(ws.length<30)sparse.push(+p);}return {pages:Object.keys(pages).length,searchable_pages:Object.keys(pages).length-noText.length,no_text_pages:noText,sparse_pages:sparse,word_count:count};}
 export async function readPageText(page){
  // Preserve PDF.js's XFA path; ordinary text streams also work without async iteration.
@@ -59,7 +60,7 @@ export async function readPageText(page){
  try{while(true){const {value,done}=await reader.read();if(done)break;content.lang??=value.lang;Object.assign(content.styles,value.styles);content.items.push(...value.items);}}finally{reader.releaseLock();}
  return content;
 }
-export async function extractPDF(pdf,{hash,name,concepts,onProgress,cancelled}){
+export async function extractPDF(pdf,{hash,name,concepts,retrieval,onProgress,cancelled}){
  if(pdf.numPages>LIMITS.pages)throw Error(`This PDF has ${pdf.numPages} pages. The current limit is ${LIMITS.pages} pages.`);
  const reportId='pdf-'+hash.slice(0,16),pages={},words={},units=[];
  for(let n=1;n<=pdf.numPages;n++){
@@ -68,7 +69,7 @@ export async function extractPDF(pdf,{hash,name,concepts,onProgress,cancelled}){
  }
  const quality=qualitySummary(pages,words);
  if(quality.word_count<5||!units.some(u=>/[\p{L}]/u.test(u.text)))throw Error('No usable text layer was found. This appears to be a scanned or image-only PDF. Run OCR first, then import the searchable PDF.');
- return {schema:'ogsdop-import-0.1',report:{id:reportId,title:name.replace(/\.pdf$/i,''),filename:name,sha256:hash,pages:pdf.numPages},build:IMPORT_BUILD,rule_version:'keyword-seed-v1',pages,words,units,concepts:seedConcepts(concepts,units),extraction:{...quality,method:'PDF.js text layer',status:'provisional',word_boxes:'Proportional within each text item; verify region selections against the PDF',table_detection:'Heuristic numeric column groups; unrecognized tables remain searchable as text lines'}};
+ return {schema:'ogsdop-import-0.1',report:{id:reportId,title:name.replace(/\.pdf$/i,''),filename:name,sha256:hash,pages:pdf.numPages},build:IMPORT_BUILD,rule_version:retrieval.lexicon_version,pages,words,units,concepts:seedConcepts(concepts,units,retrieval),extraction:{...quality,method:'PDF.js text layer',status:'provisional',word_boxes:'Proportional within each text item; verify region selections against the PDF',table_detection:'Heuristic numeric column groups; unrecognized tables remain searchable as text lines'}};
 }
 const DB_NAME='ogsdop-reports-v1';
 function db(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore('reports',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}

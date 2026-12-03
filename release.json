@@ -1,0 +1,7 @@
+{
+  "source_commit": "0a96b7690ad128451fb83d67b6c0f7c325ea2028",
+  "lexicon_version": "ogsdop-lexicon-0.3",
+  "normalization_version": "ogsdop-normalization-0.3",
+  "js_tests_passed": 116,
+  "sample_pdf_sha256": "cafc38c0ee96dc9b7abba67b981b9833dd0ffa6d5c391109267fb86d2a373044"
+}

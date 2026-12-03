@@ -1,10 +1,11 @@
-import {makeTask,calculatedLabel} from './core.mjs';
+import {makeTask,calculatedLabel} from './core.mjs?v=retrieval-20261203';
+import {seedRetrievalConcepts} from './retrieval.mjs';
 export const LEGACY_CONCEPT_IDS=['M1','O1','O2','G1','S1','S4'];
-export function hydrateConcepts(data,catalog){
- const searchable=data.units.filter(u=>u.type!=='page_region');const existing=data.concepts??{};
- data.concepts=Object.fromEntries(catalog.order.map(id=>{const card=structuredClone(catalog.concepts[id]);const initial=existing[id]?.initial;if(Array.isArray(initial))card.initial=[...initial];else{const patterns=card.keywords.map(p=>new RegExp(p,'i'));card.initial=searchable.filter(u=>patterns.some(re=>re.test(u.text))).map(u=>u.id);}return [id,card];}));data.concept_set_version=catalog.version;return data;
+export function hydrateConcepts(data,catalog,retrieval){
+ // These are templates for NEW tasks, not saved task queues. Never edit state.tasks here.
+ data.concepts=seedRetrievalConcepts(catalog.concepts,data.units,retrieval);data.concept_set_version=catalog.version;return data;
 }
-export function ensureConceptTasks(state,concepts){state.tasks??={};for(const [id,c]of Object.entries(concepts)){if(!state.tasks[id])state.tasks[id]=makeTask(c.initial);}return state;}
+export function ensureConceptTasks(state,concepts){state.tasks??={};for(const [id,c]of Object.entries(concepts)){if(!state.tasks[id])state.tasks[id]=makeTask(c.initial,c);}return state;}
 export function validateConceptTasks(obj,concepts,catalog,unitById){
  const required=obj.concept_set_version===catalog.version?catalog.order:LEGACY_CONCEPT_IDS;
  for(const c of required)if(!obj.tasks?.[c])throw Error(`The backup is missing the ${c} task.`);

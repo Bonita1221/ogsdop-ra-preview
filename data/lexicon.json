@@ -1,0 +1,1581 @@
+{
+  "lexicon_version": "ogsdop-lexicon-0.3",
+  "date": "2026-12-03",
+  "active_concept_set": "phase1-11-v1",
+  "active_concepts": [
+    "G1",
+    "S1",
+    "S3",
+    "S4",
+    "M1",
+    "M3",
+    "M5",
+    "O1",
+    "O2",
+    "O7",
+    "F1"
+  ],
+  "semantics": "Reference retrieval engine for the OG-SDOP layered lexicon (v0.3).\nFor each unit/concept: normalize text and frozen heading/table-header context using normalization v0.3; mask exclude matches with spaces in the normalized copies; accept if a core pattern matches unit text, or a gated pattern matches unit text and a gates pattern matches unit text or frozen context. Context alone never produces a candidate. review_patterns are non-filtering advisory matches: return them for human review but never remove text or reject a candidate because of them. Do not classify relevance, criteria or labels from retrieval matches.",
+  "reference_engine": "reference_engine.py (Python, v0.3); future app integration must reproduce its semantics and fixtures",
+  "notes": [
+    "Only the 11 active Phase 1 concepts are enabled; the other 18 remain inactive drafts.",
+    "This is a recall-oriented candidate revision requested by Bo, not a production-frozen or RA-validated lexicon.",
+    "Six concepts have historical round-1 validation. Later exclusions, gates and normalization changes do not inherit that validation automatically.",
+    "The v0.2 APA2021 candidate sets were reproducible; v0.3 changes them intentionally. Compare report hash, unit build/hash, lexicon version and normalization version together.",
+    "Whole-table retrieval can admit a table when scope terms occur elsewhere in it. Retrieving the table does not prove that every evidence fragment has been found or localized.",
+    "No hits are not proof of no disclosure. Related mentions without a satisfied criterion remain eligible for annotation.",
+    "Known-evidence recovery and constructed regression examples are diagnostic checks, not estimates of full recall or precision. Test HES2018 and additional companies; RA-review added and removed candidates before production adoption.",
+    "No tool code, existing report inventories, task queues or stored annotations are changed by this package."
+  ],
+  "concepts": {
+    "G1": {
+      "name": "Board Oversight of Sustainability and Climate Risks",
+      "name_zh": "董事会监督",
+      "kind": "abstract",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [],
+        "gated": [
+          "\\bboard\\b",
+          "\\bcommittee\\b",
+          "\\bdirectors?\\b",
+          "\\boversight\\b",
+          "\\bgovernance\\b"
+        ],
+        "gates": [
+          "\\bsustainab",
+          "\\bclimate\\b",
+          "\\besg\\b",
+          "\\behs\\b",
+          "\\benvironment",
+          "\\bemissions?\\b",
+          "\\bhealth\\b",
+          "\\bsafety\\b",
+          "\\bcorporate\\s+responsibility\\b",
+          "\\b(?:hse|hsse|ohs|osh)\\b",
+          "\\b(?:sif|trir|ltir|ltifr|trifr)\\b",
+          "\\bfatalit(?:y|ies)\\b",
+          "\\boccupational\\s+(?:health|safety)\\b"
+        ],
+        "exclude": [
+          "\\bon\\s+board\\b",
+          "\\b(?:accounting\\s+)?standards\\s+board\\b",
+          "\\bboard\\s+(?:feet|foot)\\b",
+          "\\bon[-\\s]?boarding\\b",
+          "\\bpolitical\\s+action\\s+committee\\b"
+        ]
+      },
+      "confusable": [
+        "G2",
+        "G3"
+      ],
+      "note": "",
+      "source": "keyword_rules.json profile B + round-2 exclusions",
+      "changes_v0_2": [
+        "Converted from profile B.",
+        "Added exclusions: on board, (accounting) standards board, board feet, onboarding, political action committee."
+      ],
+      "validation_history": {
+        "v0_2_status": "validated_round1_plus_exclusions",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Added occupational safety acronyms and fatalities as scope gates, recovering the known Board notification passage APA2021_p058_u07. Governance text still must occur in the unit; context alone cannot trigger retrieval."
+      ]
+    },
+    "G2": {
+      "name": "Management Roles and Accountability",
+      "name_zh": "管理层职责与问责",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bchief\\s+(?:sustainability|environmental|climate|esg|hse|ehs)\\s+officer",
+          "\\b(?:sustainability|esg|climate|ehs|hse)\\s+(?:team|council|working\\s+group|steering\\s+committee|department|function)\\b",
+          "\\b(?:vice\\s+president|vp|director|head|manager)\\s*,?\\s*(?:of\\s+)?(?:sustainability|esg|environment|ehs|hse|climate)"
+        ],
+        "gated": [
+          "\\bincentive",
+          "\\bcompensation\\b",
+          "\\bremuneration\\b",
+          "\\bscorecard\\b",
+          "\\bbonus\\b",
+          "\\b(?:executive|management|leadership)\\s+(?:team|committee)\\b",
+          "\\bmanagement\\s+is\\s+responsible",
+          "\\baccountab",
+          "\\bresponsib(?:le|ility|ilities)\\s+for"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\bsustainab",
+          "\\besg\\b",
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bcarbon\\b",
+          "\\bmethane\\b",
+          "\\btransition\\b",
+          "\\benvironment",
+          "\\bsafety\\b",
+          "\\bflaring\\b"
+        ],
+        "exclude": [
+          "\\bboard\\s+of\\s+directors\\b",
+          "\\bcompensation\\s+committee\\s+of\\s+the\\s+board"
+        ]
+      },
+      "confusable": [
+        "G1（董事会层面）",
+        "G3"
+      ],
+      "note": "与 G1 的界线在管理层；只提董事会委员会、无管理层角色的内容属于 G1。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "G3": {
+      "name": "Sustainability Governance Integration",
+      "name_zh": "可持续治理整合",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\binternal\\s+audit",
+          "\\b(?:sustainability|esg|climate|environmental|ehs|hse)\\s+polic(?:y|ies)\\b",
+          "\\bcommittee\\s+charters?\\b",
+          "\\biso\\s*14001\\b",
+          "\\b(?:environmental|ehs|hse)\\s+management\\s+system"
+        ],
+        "gated": [
+          "\\bcode\\s+of\\s+(?:business\\s+)?conduct",
+          "\\bcharters?\\b",
+          "\\bpolic(?:y|ies)\\b",
+          "\\bintegrat",
+          "\\bembed",
+          "\\bincorporat",
+          "\\bmanagement\\s+system",
+          "\\bcontrols?\\b"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\bsustainab",
+          "\\besg\\b",
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bcarbon\\b",
+          "\\bmethane\\b",
+          "\\btransition\\b",
+          "\\benvironment"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "G1",
+        "R4"
+      ],
+      "note": "需要具体治理机制（政策、审计范围、章程）；价值观表述不算。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "S1": {
+      "name": "Climate-Related Risks and Opportunities",
+      "name_zh": "气候相关风险与机遇",
+      "kind": "abstract",
+      "active": true,
+      "status": "validated_round1",
+      "rules": {
+        "core": [
+          "\\bclimate\\b",
+          "\\bphysical\\s+risk",
+          "\\btransition\\s+risk",
+          "\\bcarbon\\s+pric",
+          "\\bcarbon\\s+tax",
+          "\\bextreme\\s+weather\\b",
+          "\\bsea\\s+level\\b"
+        ],
+        "gated": [
+          "\\bflood",
+          "\\bhurricane",
+          "\\bdrought",
+          "\\bwater\\s+scarcity",
+          "\\benergy\\s+transition\\b"
+        ],
+        "gates": [
+          "\\brisk",
+          "\\bopportunit",
+          "\\bexpos",
+          "\\bvulnerab"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "S3",
+        "S4"
+      ],
+      "note": "",
+      "source": "Validation_APA2021_keywords_2026-12-02/keyword_rules.json",
+      "changes_v0_2": [
+        "Converted from keyword_rules.json profile B to the layered format; body-unit results identical."
+      ],
+      "validation_history": {
+        "v0_2_status": "validated_round1",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "S2": {
+      "name": "Business Strategy Resilience",
+      "name_zh": "业务战略韧性",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bresilien",
+          "\\bstress[-\\s]?test",
+          "\\bstranded\\s+assets?",
+          "\\bportfolio\\s+(?:resilien|robust)"
+        ],
+        "gated": [
+          "\\bportfolio\\b",
+          "\\bbreak[-\\s]?even",
+          "\\bproved\\s+reserves\\b",
+          "\\breserves\\s+remain",
+          "\\blong[-\\s]term\\s+(?:price|demand)",
+          "\\bdemand\\s+(?:decline|outlook)",
+          "\\bcapital\\s+(?:plan|allocation)"
+        ],
+        "gates": [
+          "\\bscenario",
+          "\\bclimate",
+          "\\btransition",
+          "\\bcarbon\\s+pric",
+          "\\bpathway",
+          "\\b(?:1\\.5|2)\\s*°?\\s*c\\b",
+          "\\bnet[-\\s]zero"
+        ],
+        "exclude": [
+          "\\bcyber\\s*(?:security)?\\s+resilien",
+          "\\bsupply\\s+chain\\s+resilien"
+        ]
+      },
+      "confusable": [
+        "S3",
+        "S1",
+        "S4"
+      ],
+      "note": "需要从情景得出的战略韧性结论；泛泛的“resilient business model”只是线索。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "S3": {
+      "name": "Scenario Analysis",
+      "name_zh": "情景分析",
+      "kind": "abstract",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [
+          "\\bscenario\\s+analys",
+          "\\bclimate\\s+scenarios?",
+          "\\biea\\b",
+          "\\bworld\\s+energy\\s+outlook\\b",
+          "\\bnet\\s+zero\\s+emissions\\s+by\\s+2050",
+          "\\bsustainable\\s+development\\s+scenario",
+          "\\bstated\\s+policies\\s+scenario",
+          "\\bannounced\\s+pledges\\s+scenario",
+          "\\bngfs\\b",
+          "\\bipcc\\b",
+          "\\brcp\\s*\\d",
+          "\\bssp\\s*\\d",
+          "\\bbeyond\\s+2\\s*°?\\s*c\\s+scenario",
+          "\\b(?:rcp|ssp)\\s*\\d",
+          "\\bstress[-\\s]*test\\w*\\s+(?:against|under|using)\\s+(?:a\\s+|the\\s+)?\\w*\\s*(?:scenario|pathway)"
+        ],
+        "gated": [
+          "\\bscenarios?\\b",
+          "\\b(?:sds|nze|steps|aps|weo)\\b",
+          "\\b(?:1[.,]5|2)\\s*(?:°|degrees?|o)\\s*c\\b",
+          "\\bstress[-\\s]*test\\w*\\b",
+          "\\bportfolio\\s+resilien\\w*"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\btransition",
+          "\\bcarbon",
+          "\\btemperature",
+          "\\b(?:1[.,]5|2)\\s*(?:°|degrees?|o)\\s*c\\b",
+          "\\bnet[-\\s]*zero",
+          "\\biea\\b",
+          "\\boutlook\\b",
+          "\\bforecast",
+          "\\bprojection",
+          "\\bpathway",
+          "\\benergy\\s+demand",
+          "\\bdemand\\s+for\\s+(?:oil|gas|energy)",
+          "\\bworld.s\\s+energy"
+        ],
+        "exclude": [
+          "\\bworst[-\\s]case\\s+scenario",
+          "\\b(?:taken|take|taking)\\s+(?:a\\s+number\\s+of\\s+|several\\s+|many\\s+)?steps\\b",
+          "\\bnext\\s+steps\\b",
+          "\\bsteps\\s+(?:to|toward|towards)\\b"
+        ]
+      },
+      "confusable": [
+        "S1",
+        "S2"
+      ],
+      "note": "正式判断要求方案名单中的具名情景；无具名情景的 scenario 命中只作线索。",
+      "source": "lexicon v0.1 + concepts.json phase1-11-v1",
+      "changes_v0_2": [
+        "Base: v0.1 draft.",
+        "Added scenario abbreviations SDS/NZE/STEPS/APS/WEO and temperature pathways as gated terms (from phase1-11-v1).",
+        "Bare 'scenario' and 'stress test' are gated by climate/transition/outlook/forecast context.",
+        "Excluded the everyday phrase 'taken (a number of) steps'."
+      ],
+      "validation_history": {
+        "v0_2_status": "merged_v0_2_untested",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Allow joined netzero in the existing climate-scope gate after line-end dehyphenation. Other scenario rules are unchanged."
+      ]
+    },
+    "S4": {
+      "name": "Transition Planning and Decarbonisation Strategy",
+      "name_zh": "转型规划与脱碳战略",
+      "kind": "abstract",
+      "active": true,
+      "status": "validated_round1",
+      "rules": {
+        "core": [
+          "\\btransition\\s+plan",
+          "\\bdecarboni[sz]",
+          "\\blow[-\\s]carbon\\b",
+          "\\bcarbon\\s+capture\\b",
+          "\\bccus?\\b",
+          "\\belectrif",
+          "\\brenewable\\s+energy\\b"
+        ],
+        "gated": [
+          "\\bplan",
+          "\\bstrateg",
+          "\\binvest",
+          "\\bimplement",
+          "\\bdeploy",
+          "\\bproject",
+          "\\binitiativ",
+          "\\breduc",
+          "\\babat",
+          "\\bimprov"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bcarbon\\b",
+          "\\benergy\\b",
+          "\\bmethane\\b"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "M5",
+        "S1",
+        "R3"
+      ],
+      "note": "",
+      "source": "Validation_APA2021_keywords_2026-12-02/keyword_rules.json",
+      "changes_v0_2": [
+        "Converted from keyword_rules.json profile B to the layered format; body-unit results identical."
+      ],
+      "validation_history": {
+        "v0_2_status": "validated_round1",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "R1": {
+      "name": "Climate Risk Identification Process",
+      "name_zh": "气候风险识别流程",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\brisk\\s+identification",
+          "\\bhorizon\\s+scanning",
+          "\\bmateriality\\s+assessment",
+          "\\brisk\\s+workshops?",
+          "\\bemerging\\s+risks?"
+        ],
+        "gated": [
+          "\\bidentif(?:y|ies|ied|ying|ication)\\b",
+          "\\bstakeholder\\s+(?:engagement|consultation|input)",
+          "\\brisk\\s+(?:register|inventory|universe)",
+          "\\bscreen(?:ing)?\\b"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\bsustainab",
+          "\\besg\\b",
+          "\\btransition\\s+risk",
+          "\\bphysical\\s+risk",
+          "\\bemerging"
+        ],
+        "exclude": [
+          "\\bidentif\\w*\\s+(?:leaks?|spills?|hazards?\\s+in\\s+the\\s+field)"
+        ]
+      },
+      "confusable": [
+        "R2",
+        "S1"
+      ],
+      "note": "关注“如何识别”的流程；只列风险及其量级属于 S1。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "R2": {
+      "name": "Risk Assessment and Prioritisation",
+      "name_zh": "风险评估与排序",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\brisk\\s+(?:assessment|matrix|matrices|scoring|score|rating|ranking|prioriti[sz])",
+          "\\bheat\\s*maps?\\b",
+          "\\blikelihood\\s+(?:and|/|x)\\s+(?:impact|consequence|severity)",
+          "\\b(?:residual|inherent)\\s+risk"
+        ],
+        "gated": [
+          "\\blikelihood\\b",
+          "\\bseverity\\b",
+          "\\bmateriality\\s+threshold",
+          "\\bprioriti[sz]",
+          "\\bassess(?:ed|es|ing|ment)?\\b"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\bsustainab",
+          "\\besg\\b",
+          "\\btransition\\s+risk",
+          "\\bphysical\\s+risk"
+        ],
+        "exclude": [
+          "\\benvironmental\\s+impact\\s+assessment",
+          "\\bjob\\s+safety\\s+analys",
+          "\\bjsa\\b"
+        ]
+      },
+      "confusable": [
+        "R1",
+        "R4"
+      ],
+      "note": "安全作业中的风险评估很常见，需靠 gates 限定在气候/ESG 语境。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "R3": {
+      "name": "Risk Mitigation and Adaptation Actions",
+      "name_zh": "风险缓解与适应行动",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\badaptation\\b",
+          "\\bclimate\\s+adapt",
+          "\\bharden(?:ed|ing)?\\b",
+          "\\bflood\\s+(?:protection|defen[cs]es?|barriers?|mitigation)",
+          "\\bhurricane\\s+(?:preparedness|plans?|season)",
+          "\\bbusiness\\s+continuity"
+        ],
+        "gated": [
+          "\\bmitigat",
+          "\\bresilien",
+          "\\bemergency\\s+(?:response|preparedness)",
+          "\\bcontingency"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\bweather",
+          "\\bflood",
+          "\\bhurricane",
+          "\\bstorm",
+          "\\bheat\\b",
+          "\\bdrought",
+          "\\bwildfire",
+          "\\bphysical\\s+risk",
+          "\\btransition\\s+risk",
+          "\\bsea\\s+level"
+        ],
+        "exclude": [
+          "\\bmitigation\\s+banking"
+        ]
+      },
+      "confusable": [
+        "S4",
+        "O4"
+      ],
+      "note": "针对某一具体风险的行动；全组合层面的减排路线属于 S4。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "R4": {
+      "name": "Integration into Enterprise Risk Management",
+      "name_zh": "纳入企业风险管理",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\benterprise\\s+risk\\s+management\\b",
+          "\\berm\\b",
+          "\\benterprise[-\\s]wide\\s+risk",
+          "\\brisk\\s+registers?\\b"
+        ],
+        "gated": [
+          "\\brisk\\s+management\\s+(?:framework|process|system|program)",
+          "\\brisk\\s+committee",
+          "\\bintegrat",
+          "\\balongside\\s+other\\s+risks"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\bsustainab",
+          "\\besg\\b",
+          "\\benvironment"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "R1",
+        "R2",
+        "G3"
+      ],
+      "note": "必须明说纳入同一 ERM 框架或风险登记册；不能由 R1–R3 推断。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "M1": {
+      "name": "Scope 1 GHG Emissions",
+      "name_zh": "范围 1 温室气体排放",
+      "kind": "metric",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [
+          "\\bscopes?\\s*1\\b",
+          "\\bdirect\\s+(?:ghg|greenhouse\\s+gas|emissions?)\\b",
+          "\\bgreenhouse\\s+gas\\b",
+          "\\bghg\\b",
+          "\\bco2e\\b",
+          "\\bcarbon\\s+dioxide\\s+equivalent",
+          "\\bsubpart\\s+w\\b",
+          "\\boperational\\s+control\\b"
+        ],
+        "gated": [],
+        "gates": [],
+        "exclude": []
+      },
+      "confusable": [
+        "M2",
+        "M3"
+      ],
+      "note": "",
+      "source": "Validation_APA2021_keywords_2026-12-02/keyword_rules.json",
+      "changes_v0_2": [
+        "Converted from keyword_rules.json profile B to the layered format; body-unit results identical."
+      ],
+      "validation_history": {
+        "v0_2_status": "validated_round1",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Extended Scope 1 to plural Scopes 1 so a combined-scopes passage can be visible to both M1 and M3. This does not determine the final scope judgment."
+      ]
+    },
+    "M2": {
+      "name": "Scope 2 GHG Emissions",
+      "name_zh": "范围 2 温室气体排放",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bscope\\s*2\\b",
+          "\\bindirect\\s+(?:ghg|greenhouse\\s+gas|co2|emissions?)\\b",
+          "\\bpurchased\\s+(?:electricity|energy|power|steam|heat)",
+          "\\blocation[-\\s]based\\b",
+          "\\bmarket[-\\s]based\\b"
+        ],
+        "gated": [
+          "\\brenewable\\s+energy\\s+certificates?",
+          "\\brecs\\b",
+          "\\belectricity\\s+(?:consumption|use|purchased)",
+          "\\bgrid\\s+(?:power|electricity)"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bco2e?\\b",
+          "\\bcarbon\\b"
+        ],
+        "exclude": [
+          "\\bindirect\\s+economic"
+        ]
+      },
+      "confusable": [
+        "M1"
+      ],
+      "note": "Scope 1+2 合并数需同时关注 M1、M2。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "M3": {
+      "name": "Scope 3 GHG Emissions",
+      "name_zh": "范围 3 温室气体排放",
+      "kind": "metric",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [
+          "\\bscopes?[-\\s]*3\\b",
+          "\\bscopes?\\s*(?:[12]\\s*(?:[,/&+]|\\band\\b)\\s*(?:and\\s+)?){1,2}3\\b",
+          "\\bvalue[-\\s]*chain\\s+(?:(?:ghg|greenhouse[-\\s]+gas|carbon)\\s+)?emissions?\\b",
+          "\\buse\\s+of\\s+sold\\s+products\\b",
+          "\\b(?:upstream|downstream)\\s+(?:and\\s+(?:upstream|downstream)\\s+)?emissions"
+        ],
+        "gated": [
+          "\\bcategory\\s+(?:1[0-5]|[1-9])\\b",
+          "\\bother\\s+indirect",
+          "\\bpurchased\\s+goods\\b",
+          "\\bbusiness\\s+travel\\b",
+          "\\buse\\s+of\\s+products?\\b"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bscope\\b",
+          "\\bco2e?\\b"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "M1"
+      ],
+      "note": "范围不清时 M1、M3 都应看到。",
+      "source": "lexicon v0.1 + concepts.json phase1-11-v1",
+      "changes_v0_2": [
+        "Base: v0.1 draft.",
+        "Added purchased goods, business travel and 'use of products' as gated terms (from phase1-11-v1).",
+        "No Scope 3 disclosure in APA2021; untested."
+      ],
+      "validation_history": {
+        "v0_2_status": "merged_v0_2_untested",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Added combined Scope/Scopes 1, 2 and 3 enumerations, plural scopes, and value-chain GHG/greenhouse-gas/carbon emissions. Category and other indirect references retain their existing gates."
+      ]
+    },
+    "M4": {
+      "name": "Emissions Intensity Metrics",
+      "name_zh": "排放强度指标",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\b(?:ghg|emissions?|carbon|co2e?)\\s+intensity",
+          "\\b(?:kg|t|tonnes?|metric\\s+tons?)\\s*(?:of\\s+)?co2e?\\s*(?:/|per)",
+          "\\bco2e?\\s*/\\s*(?:boe|mboe|bbl|mcfe)",
+          "/\\s*(?:boe|mboe)\\b"
+        ],
+        "gated": [
+          "\\bintensity\\b",
+          "\\bper\\s+(?:boe|mboe|barrel|bbl|mcfe|unit\\s+of\\s+production|thousand|million)"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bco2e?\\b",
+          "\\bcarbon\\b",
+          "\\bmethane\\b"
+        ],
+        "exclude": [
+          "\\bwater\\s+intensity",
+          "\\benergy\\s+intensity"
+        ]
+      },
+      "confusable": [
+        "M1",
+        "O1（甲烷强度）"
+      ],
+      "note": "只有绝对排放量、没有分母的内容不属于 M4。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "M5": {
+      "name": "Emissions Reduction Targets",
+      "name_zh": "减排目标",
+      "kind": "metric",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [
+          "\\bnet[-\\s]*zero\\b",
+          "\\bsbti\\b",
+          "\\bscience[-\\s]*based\\s+targets?",
+          "\\bzero\\s+routine\\s+flaring",
+          "\\b(?:reduction|intensity|emissions?|methane|flaring|ghg)\\s+(?:targets?|goals?)",
+          "(?:emission|ghg|carbon|methane|flaring|venting|decarbon)\\w*.{0,100}\\b(?:target|goal|ambition|commitment|pledge)\\w*\\b",
+          "\\b(?:target|goal|ambition|commitment|pledge)\\w*.{0,100}(?:emission|ghg|carbon|methane|flaring|venting|decarbon)",
+          "\\bcarbon[-\\s]*neutral\\w*"
+        ],
+        "gated": [
+          "\\btargets?\\b",
+          "\\bgoals?\\b",
+          "\\bambition",
+          "\\baspir",
+          "\\bcommit(?:ted|ment)?\\s+to",
+          "\\bby\\s+20[2-5]\\d\\b",
+          "\\bbaseline\\b",
+          "\\bcommitted\\s+to\\s+(?:reduc|achiev|eliminat|cut|lower)\\w*"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bcarbon\\b",
+          "\\bmethane\\b",
+          "\\bflar",
+          "\\bintensity\\b",
+          "\\bscope\\s*[123]\\b",
+          "\\bco2e?\\b"
+        ],
+        "exclude": [
+          "\\btarget\\s+(?:zone|formation|interval|reservoir|depth)",
+          "\\bdrilling\\s+targets?",
+          "\\bsustainable\\s+development\\s+goals?\\b",
+          "\\bu\\.?n\\.?\\s+sdgs?\\b",
+          "\\bgoal\\s+\\d{1,2}\\b",
+          "\\bglobal\\s+reporting\\s+initiative\\b"
+        ]
+      },
+      "confusable": [
+        "M6",
+        "S4"
+      ],
+      "note": "目标本身属于 M5；进展属于 M6，常同段出现，两者都要看。",
+      "source": "lexicon v0.1 + concepts.json phase1-11-v1",
+      "changes_v0_2": [
+        "Base: v0.1 draft.",
+        "Added the 100-character target/emission proximity patterns and carbon-neutral from phase1-11-v1 (dropped 'climate' from the proximity list because it pulled in governance text).",
+        "Added 'committed to reduce/achieve...' as a gated term.",
+        "Excluded UN Sustainable Development Goals, 'Goal N' and the Global Reporting Initiative name."
+      ],
+      "validation_history": {
+        "v0_2_status": "merged_v0_2_untested",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Allow joined netzero/sciencebased forms after line-end dehyphenation; Unicode hyphens and soft hyphens are handled by normalization v0.3."
+      ]
+    },
+    "M6": {
+      "name": "Progress Tracking Against Targets",
+      "name_zh": "目标进展追踪",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bon\\s+track\\b",
+          "\\bprogress\\s+(?:toward|towards|against|to)\\b",
+          "\\bahead\\s+of\\s+(?:our\\s+)?(?:target|schedule|goal)"
+        ],
+        "gated": [
+          "\\b(?:reduc|decreas|declin|lower)\\w*\\s+(?:by\\s+)?\\d+(?:\\.\\d+)?\\s*%",
+          "\\bachiev\\w*",
+          "\\bsince\\s+20\\d\\d\\b",
+          "\\b(?:compared|relative)\\s+(?:to|with)\\s+(?:our\\s+|the\\s+|a\\s+)?(?:20\\d\\d|baseline)",
+          "\\bmilestones?\\b",
+          "\\bprogress\\b"
+        ],
+        "gates": [
+          "\\btargets?\\b",
+          "\\bgoals?\\b",
+          "\\bbaseline\\b",
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bmethane\\b",
+          "\\bflar",
+          "\\bintensity\\b"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "M5",
+        "M4"
+      ],
+      "note": "需要至少一个阶段性进展数据点；只复述目标属于 M5。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "M7": {
+      "name": "Internal Carbon Pricing and Climate Cost Assumptions",
+      "name_zh": "内部碳价与气候成本假设",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\binternal\\s+carbon\\s+pric",
+          "\\bshadow\\s+(?:carbon\\s+)?pric",
+          "\\bcarbon\\s+price\\s+assumptions?"
+        ],
+        "gated": [
+          "\\bcarbon\\s+(?:price|pricing|cost)s?\\b",
+          "\\$\\s*\\d+\\s*(?:/|per)\\s*(?:t|tonne|metric\\s+ton)\\b",
+          "\\bcarbon\\s+tax",
+          "\\bprice\\s+(?:deck|assumptions?)"
+        ],
+        "gates": [
+          "\\binternal",
+          "\\bshadow",
+          "\\bassum",
+          "\\bevaluat",
+          "\\binvestment",
+          "\\bcapital",
+          "\\beconomic",
+          "\\bprojects?\\b",
+          "\\bdecision"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "M8",
+        "S2",
+        "S3"
+      ],
+      "note": "受监管碳税属于合规成本线索，不等于内部碳价；需人工区分。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "M8": {
+      "name": "Climate-Related Financial Disclosures",
+      "name_zh": "气候相关财务披露",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bimpairments?\\b",
+          "\\bstranded\\s+assets?",
+          "\\bcritical\\s+accounting\\s+(?:estimates|judg)",
+          "\\bclimate[-\\s]related\\s+(?:financial|costs?|expenditures?|spend)",
+          "\\b(?:green|sustainability[-\\s]linked)\\s+(?:bonds?|loans?|financ)"
+        ],
+        "gated": [
+          "\\bcapital\\s+expenditures?",
+          "\\bcapex\\b",
+          "\\boperating\\s+expenses?",
+          "\\bopex\\b",
+          "\\bfinancial\\s+statements?",
+          "\\buseful\\s+li(?:fe|ves)",
+          "\\bnotes?\\s+\\d+\\s+to\\s+the\\s+(?:consolidated\\s+)?financial"
+        ],
+        "gates": [
+          "\\bclimate",
+          "\\blow[-\\s]carbon",
+          "\\bemissions?\\b",
+          "\\bmethane\\b",
+          "\\btransition",
+          "\\bcarbon\\s+capture",
+          "\\bccus?\\b",
+          "\\besg\\b",
+          "\\bsustainab"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "M7",
+        "O6",
+        "S1"
+      ],
+      "note": "可持续报告中常缺少财务报表关联，必要时需查 10-K。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O1": {
+      "name": "Methane Emissions Management",
+      "name_zh": "甲烷排放管理",
+      "kind": "metric",
+      "active": true,
+      "status": "validated_round1",
+      "rules": {
+        "core": [
+          "\\bmethane\\b",
+          "\\bch4\\b",
+          "\\bldar\\b",
+          "\\bleak\\s+detection\\b",
+          "\\bfugitive\\s+emissions?\\b",
+          "\\boptical\\s+gas\\s+imaging\\b",
+          "\\bogi\\b",
+          "\\bpneumatic\\s+controllers?\\b"
+        ],
+        "gated": [],
+        "gates": [],
+        "exclude": []
+      },
+      "confusable": [
+        "O2"
+      ],
+      "note": "",
+      "source": "Validation_APA2021_keywords_2026-12-02/keyword_rules.json",
+      "changes_v0_2": [
+        "Converted from keyword_rules.json profile B to the layered format; body-unit results identical."
+      ],
+      "validation_history": {
+        "v0_2_status": "validated_round1",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O2": {
+      "name": "Flaring and Venting Practices",
+      "name_zh": "燃烧与放空",
+      "kind": "metric",
+      "active": true,
+      "status": "validated_round1",
+      "rules": {
+        "core": [
+          "\\bflar(?:e|es|ed|ing)\\b",
+          "\\bvent(?:ing|ed)?\\b",
+          "\\bzero\\s+routine\\b",
+          "\\bgas\\s+capture\\b",
+          "\\bliquids?\\s+unloading\\b",
+          "\\bcombustion\\s+efficiency\\b"
+        ],
+        "gated": [],
+        "gates": [],
+        "exclude": []
+      },
+      "confusable": [
+        "O1"
+      ],
+      "note": "",
+      "source": "Validation_APA2021_keywords_2026-12-02/keyword_rules.json",
+      "changes_v0_2": [
+        "Converted from keyword_rules.json profile B to the layered format; body-unit results identical."
+      ],
+      "validation_history": {
+        "v0_2_status": "validated_round1",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O3": {
+      "name": "Water Withdrawal and Water Management",
+      "name_zh": "取水与水资源管理",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bwater\\s+(?:withdraw\\w*|consum\\w*|use|usage|recycl\\w*|reus\\w*|sourc\\w*|management|stewardship|intensity|disposal)",
+          "\\bfresh\\s*water\\b",
+          "\\bproduced\\s+water\\b",
+          "\\bbrackish\\b",
+          "\\bnon[-\\s]potable",
+          "\\bwater[-\\s]stress",
+          "\\bsaltwater\\s+disposal",
+          "\\bswd\\b",
+          "\\brecycled\\s+water"
+        ],
+        "gated": [
+          "\\bhydraulic\\s+fractur",
+          "\\bcompletions?\\b",
+          "\\bdisposal\\s+wells?",
+          "\\bbarrels?\\b",
+          "\\baquifer"
+        ],
+        "gates": [
+          "\\bwater\\b"
+        ],
+        "exclude": [
+          "\\bdeep\\s*water\\b",
+          "\\bwater\\s+depths?\\b",
+          "\\bshallow\\s+water\\b",
+          "\\bgulf\\s+of\\s+mexico\\s+deepwater"
+        ]
+      },
+      "confusable": [
+        "O4"
+      ],
+      "note": "计划性取用/回用属 O3；意外泄漏影响水体属 O4。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O4": {
+      "name": "Spill Prevention and Environmental Incidents",
+      "name_zh": "泄漏预防与环境事件",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bspill(?:s|ed|age)?\\b",
+          "\\benvironmental\\s+incidents?",
+          "\\bnotices?\\s+of\\s+violation",
+          "\\bloss\\s+of\\s+(?:primary\\s+)?containment",
+          "\\bsecondary\\s+containment",
+          "\\bbarrels?\\s+(?:spilled|released)",
+          "\\bpipeline\\s+(?:integrity|leaks?)"
+        ],
+        "gated": [
+          "\\breleases?\\b",
+          "\\breportable\\b",
+          "\\bremediat",
+          "\\bleak\\s+detection",
+          "\\bcontainment\\b"
+        ],
+        "gates": [
+          "\\bhydrocarbon",
+          "\\boil\\b",
+          "\\bproduced\\s+water",
+          "\\bcrude",
+          "\\bcondensate",
+          "\\bliquids?\\b",
+          "\\benvironmental",
+          "\\bbarrels?\\b",
+          "\\bbbl\\b"
+        ],
+        "exclude": [
+          "\\bpress\\s+release",
+          "\\bnews\\s+release",
+          "\\bspill\\s*over"
+        ]
+      },
+      "confusable": [
+        "O3",
+        "R3",
+        "O1（泄漏检测）"
+      ],
+      "note": "表格中的事件统计也是合法证据（命中即打开整表）。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O5": {
+      "name": "Biodiversity, Land Use, and Reclamation",
+      "name_zh": "生物多样性、土地使用与复垦",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bbiodiversity",
+          "\\bhabitats?\\b",
+          "\\breclam(?:ation|ed|ing)?\\b",
+          "\\brevegetat",
+          "\\bland\\s+(?:use|disturbance|management|footprint)",
+          "\\bwildlife",
+          "\\b(?:endangered|threatened|protected)\\s+species",
+          "\\bprotected\\s+areas?",
+          "\\bwetlands?",
+          "\\bsurface\\s+disturbance"
+        ],
+        "gated": [
+          "\\brestor\\w*",
+          "\\bacres?\\b",
+          "\\bhectares?\\b",
+          "\\bspecies\\b",
+          "\\bfootprint\\b"
+        ],
+        "gates": [
+          "\\bland\\b",
+          "\\bhabitat",
+          "\\bsites?\\b",
+          "\\bvegetation",
+          "\\bdisturb",
+          "\\breclaim",
+          "\\becolog",
+          "\\bsoil"
+        ],
+        "exclude": [
+          "\\bdata\\s+restor",
+          "\\bcarbon\\s+footprint"
+        ]
+      },
+      "confusable": [
+        "O6"
+      ],
+      "note": "运营期土地扰动与复垦属 O5；退役义务属 O6。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O6": {
+      "name": "Asset Retirement and Decommissioning",
+      "name_zh": "资产退役与弃置",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\basset\\s+retirement\\s+obligations?",
+          "\\baros?\\b",
+          "\\bdecommission",
+          "\\bplug(?:ged|ging)?\\s+and\\s+abandon",
+          "\\bp\\s*&\\s*a\\b",
+          "\\borphan(?:ed)?\\s+wells?",
+          "\\binactive\\s+wells?",
+          "\\bidle\\s+wells?",
+          "\\bwell\\s+(?:closure|retirement)"
+        ],
+        "gated": [
+          "\\babandon\\w*",
+          "\\bend[-\\s]of[-\\s]life",
+          "\\bsite\\s+(?:closure|remediation)",
+          "\\bplugg(?:ed|ing)\\b"
+        ],
+        "gates": [
+          "\\bwells?\\b",
+          "\\bfacilit",
+          "\\bsites?\\b",
+          "\\bpipelines?\\b",
+          "\\bplatforms?\\b"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "O5",
+        "M8"
+      ],
+      "note": "",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "O7": {
+      "name": "Workforce Health and Safety",
+      "name_zh": "员工健康与安全",
+      "kind": "metric",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [
+          "\\btrir\\b",
+          "\\bltir\\b",
+          "\\bdart\\b",
+          "\\btotal\\s+recordable",
+          "\\blost[-\\s]time",
+          "\\brecordable\\s+(?:incidents?|injur\\w*)",
+          "\\bfatalit",
+          "\\bprocess\\s+safety",
+          "\\btier\\s*[12]\\s+(?:process\\s+safety\\s+)?events?",
+          "\\bnear[-\\s]miss",
+          "\\bserious\\s+injur",
+          "\\bsif\\b",
+          "\\bper\\s+200,?000\\s+(?:work\\s+)?hours",
+          "\\bincident\\s+rate",
+          "\\bstop[-\\s]work",
+          "\\b(?:ltifr|trifr|psir)\\b",
+          "\\bhours\\s+worked\\b",
+          "\\b(?:occupational|workforce|workplace)\\s+(?:health|safety)\\b"
+        ],
+        "gated": [
+          "\\bsafety\\b",
+          "\\bhealth\\s+(?:and|&)\\s+safety",
+          "\\behs\\b",
+          "\\bhse\\b",
+          "\\binjur\\w*",
+          "\\bincidents?\\b",
+          "\\billness\\w*"
+        ],
+        "gates": [
+          "\\bperformance\\b",
+          "\\brates?\\b",
+          "\\btraining\\b",
+          "\\bworkforce\\b",
+          "\\bemployees?\\b",
+          "\\bcontractors?\\b",
+          "\\baudits?\\b",
+          "\\bstatistics\\b",
+          "\\brecordable",
+          "\\bprogram"
+        ],
+        "exclude": [
+          "\\bpandemic\\b",
+          "\\bcovid[-\\s]?19\\b",
+          "\\bincident\\s+management\\b",
+          "\\bhotline\\b",
+          "\\bpublic\\s+safety\\b",
+          "\\bcommunity\\s+safety\\b"
+        ]
+      },
+      "confusable": [
+        "O8（社区安全）",
+        "O4"
+      ],
+      "note": "",
+      "source": "lexicon v0.1 + concepts.json phase1-11-v1",
+      "changes_v0_2": [
+        "Base: v0.1 draft.",
+        "Added LTIFR/TRIFR/PSIR, 'hours worked' and occupational/workforce/workplace health or safety as core terms (from phase1-11-v1).",
+        "Bare safety/incident/injury/illness are gated by workforce, rate, training, audit or programme context.",
+        "Excluded pandemic, COVID-19, incident-management hotline and public/community/traffic safety wording."
+      ],
+      "review_patterns": [
+        {
+          "pattern": "\\btraffic\\s+safety\\b",
+          "reason": "Scope needs human review; do not suppress an otherwise matching candidate."
+        }
+      ],
+      "validation_history": {
+        "v0_2_status": "merged_v0_2_untested",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Moved ambiguous exclusion phrases to non-filtering review_patterns. Existing core/gated/gates logic still decides candidacy; review hints do not assign labels."
+      ]
+    },
+    "O8": {
+      "name": "Indigenous, Community, and Social-License Relations",
+      "name_zh": "原住民、社区与社会许可",
+      "kind": "abstract",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bindigenous",
+          "\\bfirst\\s+nations?",
+          "\\btrib(?:e|es|al)\\b",
+          "\\bm[eé]tis\\b",
+          "\\baboriginal",
+          "\\bnative\\s+american",
+          "\\bsocial\\s+licen[cs]e",
+          "\\bimpact\\s+benefit\\s+agreements?",
+          "\\bfree,?\\s+prior,?\\s+and\\s+informed\\s+consent",
+          "\\bfpic\\b",
+          "\\bcommunity\\s+(?:investment|engagement|relations|consultation|giving|benefits?|partners?)",
+          "\\blandowners?",
+          "\\bgrievance\\s+mechanism"
+        ],
+        "gated": [
+          "\\bstakeholder\\s+engagement",
+          "\\bcharitable",
+          "\\bdonations?\\b",
+          "\\bphilanthrop",
+          "\\blocal\\s+(?:hiring|procurement|content)",
+          "\\bhuman\\s+rights",
+          "\\bvolunteer"
+        ],
+        "gates": [
+          "\\bcommunit",
+          "\\blocal\\b",
+          "\\bindigenous",
+          "\\bresidents?\\b",
+          "\\blandowners?"
+        ],
+        "exclude": []
+      },
+      "confusable": [
+        "O7",
+        "R1（利益相关方意见）"
+      ],
+      "note": "",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    },
+    "F1": {
+      "name": "Methodological Transparency",
+      "name_zh": "方法透明度",
+      "kind": "abstract",
+      "active": true,
+      "status": "revised_v0_3_untested",
+      "rules": {
+        "core": [
+          "\\bbasis\\s+of\\s+(?:reporting|preparation)",
+          "\\bmethodolog",
+          "\\breporting\\s+boundar",
+          "\\boperational\\s+control\\b",
+          "\\bequity\\s+share\\b",
+          "\\b(?:ghg|greenhouse\\s+gas)\\s+protocol",
+          "\\bglobal\\s+warming\\s+potentials?",
+          "\\bgwps?\\b",
+          "\\bar[456]\\b",
+          "\\bemission\\s+factors?",
+          "\\brestat",
+          "\\bconversion\\s+factors?",
+          "\\babout\\s+this\\s+report",
+          "\\brecalculat\\w*",
+          "\\breporting\\s+(?:principles?|basis|scope)\\b"
+        ],
+        "gated": [
+          "\\bestimat\\w*",
+          "\\bcalculat\\w*",
+          "\\bprepared\\s+in\\s+accordance",
+          "\\b(?:sasb|gri|tcfd|ipieca)\\b",
+          "\\breporting\\s+period",
+          "\\bassumptions?\\b"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bdata\\b",
+          "\\bmetrics?\\b",
+          "\\bboundar",
+          "\\bcalculat",
+          "\\binventory\\b"
+        ],
+        "exclude": [
+          "\\bforward[-\\s]looking\\s+statements?"
+        ]
+      },
+      "confusable": [
+        "F2",
+        "各 concept 的 methodology_disclosed"
+      ],
+      "note": "F1 只收跨两个以上 concept 的方法说明；能否跨 concept 无法用关键词判断，需人工判。",
+      "source": "lexicon v0.1 + concepts.json phase1-11-v1",
+      "changes_v0_2": [
+        "Base: v0.1 draft.",
+        "Added recalculation and reporting principles/basis/scope as core terms (from phase1-11-v1).",
+        "estimate/calculate/assumption count only with emissions, data, metric, boundary or inventory context; dropped the broad gate 'report'.",
+        "Excluded scenario, price and demand assumptions."
+      ],
+      "review_patterns": [
+        {
+          "pattern": "\\bscenario\\s+assumptions?\\b",
+          "reason": "Scope needs human review; do not suppress an otherwise matching candidate."
+        },
+        {
+          "pattern": "\\bprice\\s+assumptions?\\b",
+          "reason": "Scope needs human review; do not suppress an otherwise matching candidate."
+        },
+        {
+          "pattern": "\\bassumptions?\\s+about\\s+(?:demand|pricing|prices)\\b",
+          "reason": "Scope needs human review; do not suppress an otherwise matching candidate."
+        }
+      ],
+      "validation_history": {
+        "v0_2_status": "merged_v0_2_untested",
+        "v0_3_status": "not_RA_validated"
+      },
+      "changes_v0_3": [
+        "Moved ambiguous exclusion phrases to non-filtering review_patterns. Existing core/gated/gates logic still decides candidacy; review hints do not assign labels."
+      ]
+    },
+    "F2": {
+      "name": "External Assurance and Verification",
+      "name_zh": "外部鉴证与核验",
+      "kind": "metric",
+      "active": false,
+      "status": "draft_untested",
+      "rules": {
+        "core": [
+          "\\bassurance\\b",
+          "\\bassured\\b",
+          "\\bisae\\s*3000",
+          "\\bisae\\s*3410",
+          "\\baa1000",
+          "\\blimited\\s+assurance",
+          "\\breasonable\\s+assurance",
+          "\\bindependent\\s+(?:third[-\\s]party|accountants?|auditors?|review)",
+          "\\bthird[-\\s]party\\s+(?:verif\\w*|review|assur\\w*)"
+        ],
+        "gated": [
+          "\\bverif(?:y|ied|ication)\\b",
+          "\\bdeloitte\\b",
+          "\\bkpmg\\b",
+          "\\bpwc\\b",
+          "\\bpricewaterhouse",
+          "\\bernst\\s*&\\s*young",
+          "\\bbureau\\s+veritas",
+          "\\blloyd'?s\\s+register",
+          "\\bdnv\\b",
+          "\\bsgs\\b",
+          "\\berm\\s+cvs"
+        ],
+        "gates": [
+          "\\bemissions?\\b",
+          "\\bghg\\b",
+          "\\bdata\\b",
+          "\\bmetrics?\\b",
+          "\\bsustainab",
+          "\\besg\\b",
+          "\\bstatement"
+        ],
+        "exclude": [
+          "\\bquality\\s+assurance",
+          "\\binternal\\s+(?:review|verification)"
+        ]
+      },
+      "confusable": [
+        "F1"
+      ],
+      "note": "报告级鉴证声明不能自动适用到某个 concept 的 assured 属性。",
+      "source": "lexicon v0.1 (drafted from handbook v1.8-rc1)",
+      "changes_v0_2": [],
+      "validation_history": {
+        "v0_2_status": "draft_untested",
+        "v0_3_status": "inactive_not_evaluated"
+      },
+      "changes_v0_3": [
+        "Pattern lists unchanged; active concepts use normalization v0.3."
+      ]
+    }
+  },
+  "status": "candidate_revision_not_RA_validated",
+  "normalization": {
+    "version": "ogsdop-normalization-0.3",
+    "steps": [
+      "Unicode NFKC",
+      "Remove a soft hyphen together with a following line break; remove remaining soft hyphens",
+      "Map U+2010, U+2011, U+2012, U+2013, U+2014, U+2015, U+2212, U+FE58, U+FE63 and U+FF0D to ASCII hyphen",
+      "Join an ASCII hyphen followed by a line break, preserving v0.2 dehyphenation behaviour",
+      "Collapse whitespace, trim and lowercase"
+    ],
+    "hyphen_characters": [
+      "U+2010",
+      "U+2011",
+      "U+2012",
+      "U+2013",
+      "U+2014",
+      "U+2015",
+      "U+2212",
+      "U+FE58",
+      "U+FE63",
+      "U+FF0D"
+    ],
+    "scope": "Retrieval text only. Never modify source quotations, raw extracted text, corrected text, coordinates or stored unit IDs."
+  }
+}
