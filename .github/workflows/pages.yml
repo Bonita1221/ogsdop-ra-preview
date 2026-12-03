@@ -1,0 +1,33 @@
+name: Deploy RA trial to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Prepare static release and verified public sample
+        run: |
+          mkdir _site
+          rsync -a --exclude=.git --exclude=.github --exclude=_site ./ _site/
+          curl --fail --location --retry 3 --output _site/data/APA2021.pdf https://apacorp.com/wp-content/uploads/2022/01/APA_SustainabilityReport_2021.pdf
+          echo 'cafc38c0ee96dc9b7abba67b981b9833dd0ffa6d5c391109267fb86d2a373044  _site/data/APA2021.pdf' | sha256sum --check --strict
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

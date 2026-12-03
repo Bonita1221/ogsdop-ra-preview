@@ -1,0 +1,296 @@
+{
+  "version": "phase1-11-v1",
+  "source": "Phase 1 evaluated concept set; definitions and indicator availability checked against RA Annotation Handbook v1.8-rc1. Evidence limits and element reuse follow the current annotation-tool design.",
+  "order": [
+    "G1",
+    "S1",
+    "S3",
+    "S4",
+    "M1",
+    "M3",
+    "M5",
+    "O1",
+    "O2",
+    "O7",
+    "F1"
+  ],
+  "concepts": {
+    "G1": {
+      "id": "G1",
+      "name": "Board Oversight",
+      "question": "Does the report disclose how the board oversees climate and sustainability matters?",
+      "boundary": "Distinguish the board from management. Standards Board, Financial Stability Board and on board a vessel do not refer to the reporting company’s board.",
+      "keywords": [
+        "\\bboard\\b",
+        "\\bcommittee\\b",
+        "\\bdirectors?\\b",
+        "\\boversight\\b",
+        "\\bgovernance\\b"
+      ],
+      "kind": "Abstract",
+      "tier": "Phase 1",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "S1": {
+      "id": "S1",
+      "name": "Climate Risks and Opportunities",
+      "question": "Does the report identify company-specific climate risks and opportunities, their types, impacts or time horizons?",
+      "boundary": "Distinguish risks themselves from response plans and scenario analysis. Naming a framework alone is not substantive disclosure.",
+      "keywords": [
+        "\\bclimate\\b",
+        "\\bphysical\\s+risk",
+        "\\btransition\\s+risk",
+        "\\bcarbon\\s+pric",
+        "\\bcarbon\\s+tax",
+        "\\bextreme\\s+weather\\b",
+        "\\bsea\\s+level\\b"
+      ],
+      "kind": "Abstract",
+      "tier": "Phase 1",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "S3": {
+      "name": "Scenario Analysis",
+      "question": "Does the company disclose climate scenario analysis, including scenarios used, assumptions, methods or resulting operational or financial impacts?",
+      "boundary": "Distinguish scenario analysis from generic risk discussion (S1) and from the transition plan itself (S4). Look for a named climate scenario and evidence of its use. A scenario name alone does not make a disclosure substantive; retain generic mentions or ambiguous cases for human judgment.",
+      "guidance": "Check named IEA, NGFS or IPCC scenarios, inputs and company-specific outputs. Scenario projections are not historical performance trends. An internal stress test without an identifiable climate-scenario reference needs careful boundary review.",
+      "example": "Portfolio resilience tested under IEA Net Zero 2050 with explicit carbon-price assumptions and quantified financial exposure.",
+      "near_miss": "A reference to monitoring evolving scenarios without naming a scenario, explaining the method or reporting results.",
+      "keywords": [
+        "\\bscenario\\w*\\b",
+        "\\b(?:iea|ngfs|ipcc)\\b",
+        "\\b(?:steps|aps|sds|nze)\\b",
+        "\\b(?:rcp|ssp)\\s*\\d",
+        "\\b(?:1[.,]5|2)[\\s-]*(?:degree|degrees|°)\\s*c?\\b",
+        "\\bstress[\\s-]*test\\w*\\b",
+        "\\bportfolio\\s+resilien\\w*\\b"
+      ],
+      "id": "S3",
+      "tier": "Phase 1",
+      "kind": "Abstract",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "S4": {
+      "id": "S4",
+      "name": "Transition Planning",
+      "question": "Does the report disclose actions, investment, technology pathways or milestones for transition or decarbonization?",
+      "boundary": "Implementation pathways and plans may be relevant. Distinguish historical results, targets alone and assumptions in global scenarios.",
+      "keywords": [
+        "\\btransition\\s+plan",
+        "\\bdecarboni[sz]",
+        "\\blow[-\\s]carbon\\b",
+        "\\bcarbon\\s+capture\\b",
+        "\\bccus?\\b",
+        "\\belectrif",
+        "\\brenewable\\s+energy\\b"
+      ],
+      "kind": "Abstract",
+      "tier": "Phase 1",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "M1": {
+      "id": "M1",
+      "name": "Scope 1 GHG Emissions",
+      "question": "Does the report disclose direct greenhouse gas emissions, methods, boundaries or performance over time?",
+      "boundary": "Keep relevant mentions with unclear scope as uncertain. Distinguish Scope 2 emissions and statements that discuss targets only.",
+      "keywords": [
+        "\\bscope\\s*1\\b",
+        "\\bdirect\\s+(?:ghg|greenhouse\\s+gas|emissions?)\\b",
+        "\\bgreenhouse\\s+gas\\b",
+        "\\bghg\\b",
+        "\\bco2e\\b",
+        "\\bcarbon\\s+dioxide\\s+equivalent",
+        "\\bsubpart\\s+w\\b",
+        "\\boperational\\s+control\\b"
+      ],
+      "kind": "Metric-oriented",
+      "tier": "Phase 1",
+      "indicators": [
+        "2A",
+        "4A"
+      ]
+    },
+    "M3": {
+      "name": "Scope 3 GHG Emissions",
+      "question": "Does the company disclose Scope 3 greenhouse gas emissions, including category coverage, methodologies, reporting boundaries or trends?",
+      "boundary": "Value-chain emissions only; direct operational emissions belong to M1. If scope is ambiguous, retain the ambiguity, use low confidence and flag it for adjudication. Category 11 alone does not establish full Scope 3 coverage.",
+      "guidance": "Keep category coverage and calculation methods with the relevant quantities. A mention of evaluating categories can be relevant without satisfying a criterion. M3 permits only 2A and 4A for commitment and temporal anchoring.",
+      "example": "Category 11 emissions are reported with a named calculation method and prior-year values.",
+      "near_miss": "A statement that value-chain emissions are important, without quantities, method or concrete anchors.",
+      "keywords": [
+        "\\bscope[\\s-]*3\\b",
+        "\\bvalue[\\s-]*chain\\s+(?:ghg\\s+|greenhouse\\s+gas\\s+|carbon\\s+)?emissions?\\b",
+        "\\b(?:upstream|downstream)\\s+emissions?\\b",
+        "\\bcategory\\s*(?:[1-9]|1[0-5])\\b",
+        "\\buse\\s+of\\s+(?:sold\\s+)?products?\\b",
+        "\\bpurchased\\s+goods\\b",
+        "\\bbusiness\\s+travel\\b"
+      ],
+      "id": "M3",
+      "tier": "Phase 1",
+      "kind": "Metric-oriented",
+      "indicators": [
+        "2A",
+        "4A"
+      ]
+    },
+    "M5": {
+      "name": "Emissions Reduction Targets",
+      "question": "Does the company disclose climate-related emissions reduction targets, including baseline years, target years, interim milestones and scope coverage?",
+      "boundary": "M5 concerns the target itself: baseline, deadline, coverage and magnitude. A historical reduction alone is progress evidence, not a target. Carbon-offset purchases alone are not reduction targets. Retain vague target mentions without automatically crediting criteria.",
+      "guidance": "Record target coverage and origin in Report-level assessment. A full 2A target needs a named target, baseline year and target year. Regulatory-only targets are capped at PARTIAL_DISCLOSURE under the handbook rule. M5 permits only 2A and 4A.",
+      "example": "A company-set 50% reduction by 2030 from a 2019 baseline, with a defined emissions boundary and interim milestone.",
+      "near_miss": "An undated intention to reduce emissions or an offsets purchase without a company reduction target.",
+      "keywords": [
+        "\\bnet[\\s-]*zero\\b",
+        "\\bcarbon[\\s-]*neutral\\w*\\b",
+        "(?:emission|ghg|carbon|methane|flaring|venting|climate|decarbon)\\w*.{0,100}\\b(?:target|goal|ambition|commitment|pledge)\\w*\\b",
+        "\\b(?:target|goal|ambition|commitment|pledge)\\w*.{0,100}(?:emission|ghg|carbon|methane|flaring|venting|climate|decarbon)",
+        "\\b(?:sbti|science[\\s-]*based\\s+target\\w*)\\b",
+        "\\bzero\\s+routine\\s+flaring\\b"
+      ],
+      "id": "M5",
+      "tier": "Phase 1",
+      "kind": "Metric-oriented",
+      "indicators": [
+        "2A",
+        "4A"
+      ]
+    },
+    "O1": {
+      "id": "O1",
+      "name": "Methane Management",
+      "question": "Does the report disclose methane quantities, intensity, detection, measurement, reduction measures or targets?",
+      "boundary": "Gas leakage and LDAR may be relevant; leak checks for water ponds are outside methane management.",
+      "keywords": [
+        "\\bmethane\\b",
+        "\\bch4\\b",
+        "\\bldar\\b",
+        "\\bleak\\s+detection\\b",
+        "\\bfugitive\\s+emissions?\\b",
+        "\\boptical\\s+gas\\s+imaging\\b",
+        "\\bogi\\b",
+        "\\bpneumatic\\s+controllers?\\b"
+      ],
+      "kind": "Metric-oriented",
+      "tier": "Phase 1",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "O2": {
+      "id": "O2",
+      "name": "Flaring and Venting",
+      "question": "Does the report disclose flaring or venting quantities, intensity, practices or reduction measures?",
+      "boundary": "Distinguish flaring and venting from general methane management. The same source may support multiple concepts.",
+      "keywords": [
+        "\\bflar(?:e|es|ed|ing)\\b",
+        "\\bvent(?:ing|ed)?\\b",
+        "\\bzero\\s+routine\\b",
+        "\\bgas\\s+capture\\b",
+        "\\bliquids?\\s+unloading\\b",
+        "\\bcombustion\\s+efficiency\\b"
+      ],
+      "kind": "Metric-oriented",
+      "tier": "Phase 1",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "O7": {
+      "name": "Workforce Health and Safety",
+      "question": "Does the company disclose workforce health and safety performance, including incident rates, fatalities or process safety event counts?",
+      "boundary": "Workforce health and safety includes employees and contractors. Community and Indigenous safety alone belongs elsewhere. Do not assume an employee-only rate covers contractors or the combined workforce.",
+      "guidance": "Check TRIR/LTIR denominators and workforce boundaries. A table with the anchor year and at least two prior years can support trend_disclosed. A directional improvement can support progress tracking even without a stated incident rate.",
+      "example": "A recordable incident rate per 200,000 hours, with employee/contractor coverage, fatalities and three years of values.",
+      "near_miss": "Safety is our highest priority, without a metric, concrete method, qualifying anchor or progress evidence.",
+      "keywords": [
+        "\\b(?:trir|ltir|ltifr|trifr|dart|psir)\\b",
+        "\\b(?:recordable|lost[\\s-]*time|process\\s+safety)\\b",
+        "\\bfatalit\\w*\\b",
+        "\\b(?:occupational|workforce|workplace)\\s+(?:health|safety)\\b",
+        "\\b(?:health\\s+and\\s+safety|health\\s*&\\s*safety)\\b",
+        "\\b(?:incident|injur|illness|safety)\\w*\\b",
+        "\\bhours\\s+worked\\b"
+      ],
+      "id": "O7",
+      "tier": "Phase 1",
+      "kind": "Metric-oriented",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    },
+    "F1": {
+      "name": "Methodological Transparency",
+      "question": "Does the company disclose reporting methods, assumptions, boundaries or estimation approaches that apply across at least two canonical concepts?",
+      "boundary": "F1 is cross-cutting methodology applicable to two or more concepts, whether consolidated or dispersed. A method specific to one topic supports methodology_disclosed on that topic; it does not by itself establish F1. A framework name or accounting boilerplate without cross-concept scope is not enough.",
+      "guidance": "Check reporting boundaries, conversion factors, emission-factor sources, restatement thresholds and reporting-period rules. For C3, look for a named method or standard rather than generic best practice. A restatement policy is not progress tracking unless a prior-year restatement is actually reported.",
+      "example": "A reporting methodology note defines boundaries, estimation conventions and restatement rules across GHG, water and safety metrics.",
+      "near_miss": "A methane-specific measurement method with no indication that it applies to another canonical concept.",
+      "keywords": [
+        "\\bmethodolog\\w*\\b",
+        "\\breporting\\s+(?:boundar\\w*|basis|period|scope|principle\\w*)\\b",
+        "\\bbasis\\s+of\\s+(?:reporting|preparation)\\b",
+        "\\b(?:estimat\\w*|assumption\\w*|restat\\w*|recalculat\\w*)\\b",
+        "\\b(?:conversion|emission)\\s+factors?\\b",
+        "\\b(?:ghg\\s+protocol|global\\s+warming\\s+potential|gwp|ar[456])\\b",
+        "\\boperational\\s+control\\b",
+        "\\bequity[\\s-]*share\\b"
+      ],
+      "id": "F1",
+      "tier": "Phase 1",
+      "kind": "Abstract",
+      "indicators": [
+        "2A",
+        "2B",
+        "2C",
+        "2D",
+        "4A",
+        "4B"
+      ]
+    }
+  }
+}
