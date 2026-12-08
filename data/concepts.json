@@ -113,7 +113,7 @@
       "name": "Emissions Reduction Targets",
       "question": "Does the company disclose climate-related emissions reduction targets, including baseline years, target years, interim milestones and scope coverage?",
       "boundary": "M5 concerns the target itself: baseline, deadline, coverage and magnitude. A historical reduction alone is progress evidence, not a target. Carbon-offset purchases alone are not reduction targets. Retain vague target mentions without automatically crediting criteria.",
-      "guidance": "Record target coverage and origin in Report-level assessment. A full 2A target needs a named target, baseline year and target year. Regulatory-only targets are capped at PARTIAL_DISCLOSURE under the handbook rule. M5 permits only 2A and 4A.",
+      "guidance": "Record target coverage and origin in Concept assessment for this report. A full 2A target needs a named target, baseline year and target year. Regulatory-only targets are capped at PARTIAL_DISCLOSURE under the handbook rule. M5 permits only 2A and 4A.",
       "example": "A company-set 50% reduction by 2030 from a 2019 baseline, with a defined emissions boundary and interim milestone.",
       "near_miss": "An undated intention to reduce emissions or an offsets purchase without a company reduction target.",
       "id": "M5",

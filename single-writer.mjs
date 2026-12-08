@@ -37,11 +37,16 @@ export class SingleWriter {
   this.storage.setItem(this.key,serialized);this.snapshot=serialized;
  }
 }
-const mutationActions=new Set(['related','notRelevant','uncertain','saveEvidence','clearDraft','wholeTable','reviewPage','adoptSearch','import','resetAsk','resetConfirm','undo']);
+const mutationActions=new Set(['confirmDecisionChange','related','notRelevant','uncertain','saveEvidence','saveNext','saveStay','clearDraft','wholeTable','reviewPage','adoptSearch','import','resetAsk','resetConfirm','undo','changeAnnotator','saveAnnotator','submitTask','submitConfirm','reopenTask','reopenConfirm','saveOverride','setAttributeNo','setAttributeUncertain','setAttributeYes','startReportEvidence','saveReportEvidence','cancelReportEvidence']);
 export function isAnnotationControl(el){
  const d=el.dataset??{};
  return mutationActions.has(d.action)||['evidence','context'].includes(d.tool)||
-  ['moveRegion','removeRegion','editEvidence','deleteEvidence','criterion','indicator','attribute','m5Field','field','regionText'].some(k=>d[k]!==undefined)||
-  ['noCriteriaMet','confidence','override','noDisclosure','draftNote','importFile','searchInput','searchMode'].includes(el.id)||
+  ['restoreEvidence','moveRegion','removeRegion','editEvidence','editDuplicate','deleteEvidence','criterion','indicator','attribute','attributeTag','attributeLink','reportEdit','reportDelete','reportRemove','reportText','m5Field','field','regionText'].some(k=>d[k]!==undefined)||
+  ['decisionChangeReason','reportEvidenceTitle','annotatorInput','reopenReason','overrideReasonInput','submitWarningsAck','autoAdvanceSetting','noCriteriaMet','confidence','override','noDisclosure','draftNote','importFile','searchInput','searchMode'].includes(el.id)||
   el.tagName==='TEXTAREA'||(el.type==='submit'&&el.form?.id==='searchForm');
 }
+
+// Observation/lifecycle controls may remain usable for a submitted task; Web Lock still applies.
+export function isTaskObservation(el){const d=el.dataset??{};return ['changeAnnotator','saveAnnotator','submitTask','submitConfirm','reopenTask','reopenConfirm','import'].includes(d.action)||['annotatorInput','reopenReason','submitWarningsAck','importFile','searchInput','searchMode'].includes(el.id)||(el.type==='submit'&&el.form?.id==='searchForm');}
+
+export function isReportEvidenceControl(el){const d=el.dataset??{};return ['startReportEvidence','saveReportEvidence','cancelReportEvidence'].includes(d.action)||['reportEdit','reportDelete','reportRemove','reportText'].some(k=>d[k]!==undefined)||el.id==='reportEvidenceTitle'||['evidence','context','pan'].includes(d.tool);}

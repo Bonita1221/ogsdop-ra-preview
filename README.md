@@ -1,23 +1,9 @@
-# OG-SDOP RA trial
+# OG-SDOP RA preview
 
-Open the trial: https://bonita1221.github.io/ogsdop-ra-preview/
+Trial: https://bonita1221.github.io/ogsdop-ra-preview/?v=a4d93e8
 
-This static release includes the reviewed single-writer fix and shared lexicon v0.3 retrieval.
-It is for usability testing. Candidates and review hints require human assessment; the lexicon
-is a candidate revision, not a frozen gold-standard release.
+Reviewed source: `a4d93e806d94882c97849618067ec5edbf6138cb`. All 364 JavaScript tests passed before release. JSON exports use schema-07. See release.json for provenance.
 
-Annotations and uploaded PDFs stay in your browser. Export JSON backups regularly and return
-them through the agreed research channel. The app does not send annotations to the project owner.
-Use the same address and browser profile to resume work. Local-preview data does not transfer
-automatically: upload/open the identical PDF and explicitly import the matching JSON backup.
+Annotations and PDFs remain browser-local. Export JSON backups regularly and return them through the agreed research channel. Only one window can edit a report; others are read-only. Export older windows before closing and reopening after an update. No cloud collection or synchronization is provided.
 
-Only one window may edit a given report/build. Other windows are read-only and can browse/export.
-Close the editing window, then choose Enable editing here to load the latest saved annotations.
-After updating from an older version, back up old windows, close them and reopen this site.
-New JSON exports use schema-02; older app versions cannot import them. Existing queues are retained.
-
-The built-in public APA2021 PDF is downloaded from the official APA URL during deployment and
-verified against its pinned SHA-256. No private PDFs or annotation exports are included here.
-
-Release provenance: source commit `0a96b7690ad128451fb83d67b6c0f7c325ea2028`; 116 JavaScript tests passed before release.
-See `release.json` for the published source and retrieval versions.
+The public APA2021 PDF is retrieved from APA's official URL and SHA-256 verified by the Pages workflow. No private reports or annotation exports are published. This is a usability preview, not a frozen benchmark release.
